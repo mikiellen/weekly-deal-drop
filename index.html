@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<!-- saved from url=(0065)file:///Users/mikireynolds/Downloads/seed_fundraise_report_1.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seed Round Weekly Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap');
+  :root {
+    --bg:#0d0f0e;--surface:#141714;--card:#1a1d1a;--card-hover:#1f231f;
+    --border:#2a2e2a;--accent:#b8f067;--accent-dim2:rgba(184,240,103,.06);
+    --text-primary:#e8ece6;--text-secondary:#8a9188;--text-muted:#4f5450;
+    --tag-women:#f9a8d4;--tag-poc:#93c5fd;--tag-both:#c4b5fd;
+    --pre-seed:#fbbf24;--seed:#34d399;--error:#f87171;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text-primary);font-family:'DM Sans',sans-serif;font-size:14px;min-height:100vh;padding:32px 24px 64px}
+  .container{max-width:960px;margin:0 auto}
+  .header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:40px;padding-bottom:24px;border-bottom:1px solid var(--border)}
+  .eyebrow{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  h1{font-family:'DM Serif Display',serif;font-size:34px;font-weight:400;line-height:1.1}
+  h1 em{font-style:italic;color:var(--accent)}
+  .week-label{font-family:'DM Mono',monospace;font-size:11px;color:var(--text-secondary);margin-top:8px}
+  .run-btn{background:var(--accent);color:#0d0f0e;border:none;padding:12px 24px;font-family:'DM Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;cursor:pointer;border-radius:2px;transition:all .15s;white-space:nowrap;margin-top:4px;flex-shrink:0}
+  .run-btn:hover{background:#caf583;transform:translateY(-1px)}
+  .run-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+  .filters{display:flex;gap:10px;margin-bottom:28px;flex-wrap:wrap;align-items:center}
+  .filter-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)}
+  .filter-btn{background:var(--card);border:1px solid var(--border);color:var(--text-secondary);padding:6px 14px;font-family:'DM Mono',monospace;font-size:11px;cursor:pointer;border-radius:2px;transition:all .15s}
+  .filter-btn:hover{border-color:var(--accent);color:var(--text-primary)}
+  .filter-btn.active{border-color:var(--accent);color:var(--accent);background:var(--accent-dim2)}
+  .status-bar{background:var(--surface);border:1px solid var(--border);border-radius:2px;padding:16px 20px;margin-bottom:28px;display:none}
+  .status-bar.visible{display:block}
+  .status-message{font-family:'DM Mono',monospace;font-size:12px;color:var(--text-secondary);display:flex;align-items:center;gap:10px}
+  .spinner{width:14px;height:14px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .summary-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+  .stat-card{background:var(--card);border:1px solid var(--border);border-radius:2px;padding:16px}
+  .stat-num{font-family:'DM Serif Display',serif;font-size:28px;color:var(--accent);line-height:1}
+  .stat-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-top:6px}
+  .deals-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .deals-title{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted)}
+  .deal-count{font-family:'DM Mono',monospace;font-size:11px;color:var(--text-secondary)}
+  .deals-grid{display:flex;flex-direction:column;gap:8px}
+  .deal-card{background:var(--card);border:1px solid var(--border);border-radius:2px;padding:18px 20px;transition:all .15s}
+  .deal-card:hover{background:var(--card-hover);border-color:#3a3e3a}
+  .deal-card.diverse{border-left:2px solid var(--accent)}
+  .deal-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .deal-company{font-family:'DM Serif Display',serif;font-size:18px;font-weight:400}
+  .deal-amount{font-family:'DM Mono',monospace;font-size:14px;font-weight:500;flex-shrink:0}
+  .deal-mid{margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .deal-sector{font-size:12px;color:var(--text-secondary)}
+  .dot{color:var(--text-muted);font-size:10px}
+  .deal-location{font-family:'DM Mono',monospace;font-size:11px;color:var(--text-muted)}
+  .deal-desc{margin-top:10px;font-size:13px;color:var(--text-secondary);line-height:1.55}
+  .deal-note{font-family:'DM Mono',monospace;font-size:10px;color:var(--text-muted);margin-top:6px}
+  .deal-bottom{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.06em;padding:3px 9px;border-radius:2px;text-transform:uppercase}
+  .tag-pre-seed{background:rgba(251,191,36,.1);color:var(--pre-seed);border:1px solid rgba(251,191,36,.2)}
+  .tag-seed{background:rgba(52,211,153,.1);color:var(--seed);border:1px solid rgba(52,211,153,.2)}
+  .tag-women{background:rgba(249,168,212,.1);color:var(--tag-women);border:1px solid rgba(249,168,212,.2)}
+  .tag-poc{background:rgba(147,197,253,.1);color:var(--tag-poc);border:1px solid rgba(147,197,253,.2)}
+  .tag-both{background:rgba(196,181,253,.1);color:var(--tag-both);border:1px solid rgba(196,181,253,.2)}
+  .tag-inbox{background:rgba(184,240,103,.08);color:var(--accent);border:1px solid rgba(184,240,103,.2)}
+  .investors{font-family:'DM Mono',monospace;font-size:10px;color:var(--text-muted);margin-left:auto}
+  .empty-state{text-align:center;padding:60px 20px;color:var(--text-muted);font-family:'DM Mono',monospace;font-size:12px;line-height:1.8}
+  .empty-state .big{font-size:40px;margin-bottom:12px}
+  .source-note{margin-top:32px;padding-top:20px;border-top:1px solid var(--border);font-family:'DM Mono',monospace;font-size:10px;color:var(--text-muted);line-height:1.8}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-left">
+      <div class="eyebrow">Slauson &amp; Co. — Weekly Intelligence</div>
+      <h1>Seed &amp; Pre-Seed<br><em>Fundraise Tracker</em></h1>
+      <div class="week-label" id="weekLabel">Week of Mar 16 – Mar 22, 2026</div>
+    </div>
+    <button class="run-btn" id="runBtn" onclick="runReport()">▶ Generate Report</button>
+  </div>
+
+  <div class="filters">
+    <span class="filter-label">Filter:</span>
+    <button class="filter-btn active" onclick="setFilter(&#39;all&#39;,this)">All Deals</button>
+    <button class="filter-btn" onclick="setFilter(&#39;diverse&#39;,this)">Diverse Founders</button>
+    <button class="filter-btn" onclick="setFilter(&#39;women&#39;,this)">Women-Led</button>
+    <button class="filter-btn" onclick="setFilter(&#39;poc&#39;,this)">POC-Led</button>
+    <button class="filter-btn" onclick="setFilter(&#39;pre-seed&#39;,this)">Pre-Seed</button>
+    <button class="filter-btn" onclick="setFilter(&#39;seed&#39;,this)">Seed</button>
+    <button class="filter-btn" onclick="setFilter(&#39;inbox&#39;,this)">📬 From Inbox</button>
+  </div>
+
+  <div class="status-bar" id="statusBar">
+    <div class="status-message">
+      <div class="spinner" id="spinner"></div>
+      <span id="statusText">Searching…</span>
+    </div>
+  </div>
+
+  <div id="summaryRow" class="summary-row" style="display:none">
+    <div class="stat-card"><div class="stat-num" id="statTotal">—</div><div class="stat-label">Deals Found</div></div>
+    <div class="stat-card"><div class="stat-num" id="statDiverse">—</div><div class="stat-label">Diverse Founders</div></div>
+    <div class="stat-card"><div class="stat-num" id="statPreSeed">—</div><div class="stat-label">Pre-Seed</div></div>
+    <div class="stat-card"><div class="stat-num" id="statSeed">—</div><div class="stat-label">Seed</div></div>
+  </div>
+
+  <div class="deals-header" id="dealsHeader" style="display:none">
+    <span class="deals-title">Deals</span>
+    <span class="deal-count" id="dealCount"></span>
+  </div>
+
+  <div class="deals-grid" id="dealsGrid">
+    <div class="empty-state">
+      <div class="big">📡</div>
+      Click <strong>Generate Report</strong> to pull last week's US pre-seed and seed rounds.<br>
+      Combines your inbox newsletters with live web search.
+    </div>
+  </div>
+
+  <div class="source-note" id="sourceNote" style="display:none">
+    <strong>Inbox:</strong> Femtech Insider · LaFamilia · dot.LA · The LA Grind · Summate VC &amp; Startup Insights &nbsp;|&nbsp;
+    <strong>Web:</strong> Crunchbase · TechCrunch · Axios · Business Wire · PRNewswire<br>
+    📬 = sourced from your Gmail. Diversity signals from public info only — not exhaustive. Generated <span id="genTime"></span>.
+  </div>
+
+</div>
+<script>
+// ── Pre-fetched inbox deals (extracted from Gmail newsletters by Claude) ──
+const INBOX_DEALS = [
+  {company:"Nadia Care",amount:"$12M",stage:"Seed",sector:"Maternal Health",location:"United States",description:"Community-centered maternal care platform supporting mothers and families through pregnancy and beyond, built on trust and empathy.",investors:null,womenFounded:true,pocFounded:true,source:"inbox",founderNote:"CEO: Adaeze Enekwechi, PhD, MPP"},
+  {company:"Malama Health",amount:"$9.2M",stage:"Seed",sector:"Maternal Health",location:"United States",description:"Scales doula-led maternal care for Medicaid populations.",investors:null,womenFounded:null,pocFounded:null,source:"inbox",founderNote:null},
+  {company:"Diamens",amount:"Undisclosed",stage:"Pre-Seed",sector:"Women's Health",location:"United States",description:"Developing a menstrual blood-based diagnostic for endometriosis.",investors:null,womenFounded:null,pocFounded:null,source:"inbox",founderNote:null},
+  {company:"PADO AI",amount:"$6M",stage:"Seed",sector:"Data Center AI",location:"Los Angeles, CA",description:"AI-powered workload orchestration software for mid-market colocation data centers, helping operators maximize compute per megawatt without new infrastructure.",investors:"NovaWave Capital",womenFounded:null,pocFounded:null,source:"inbox",founderNote:null},
+  {company:"Understood Care",amount:"$8.4M",stage:"Seed",sector:"Healthcare AI",location:"Los Angeles, CA",description:"AI-native patient advocacy platform helping Medicare patients navigate the healthcare system.",investors:"Rethink Education, Zeal Capital Partners, 1984 Ventures",womenFounded:null,pocFounded:null,source:"inbox",founderNote:null}
+];
+
+let allDeals = [];
+let currentFilter = 'all';
+
+// ── Week helpers ──
+function getPriorWeekBounds() {
+  const now = new Date();
+  const d = now.getDay();
+  const thisMon = new Date(now); thisMon.setDate(now.getDate() + (d===0?-6:1-d));
+  const lastMon = new Date(thisMon); lastMon.setDate(thisMon.getDate()-7);
+  const lastSun = new Date(lastMon); lastSun.setDate(lastMon.getDate()+6);
+  return {start:lastMon, end:lastSun};
+}
+function weekLabel() {
+  const {start,end} = getPriorWeekBounds();
+  const f = d => d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  return `Week of ${f(start)} – ${f(end)}, ${end.getFullYear()}`;
+}
+function weekRange() {
+  const {start,end} = getPriorWeekBounds();
+  const f = d => d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  return `${f(start)} through ${f(end)}`;
+}
+document.getElementById('weekLabel').textContent = weekLabel();
+
+// ── Filter & render ──
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderDeals();
+}
+function getFiltered() {
+  switch(currentFilter) {
+    case 'diverse':  return allDeals.filter(d=>d.womenFounded||d.pocFounded);
+    case 'women':    return allDeals.filter(d=>d.womenFounded);
+    case 'poc':      return allDeals.filter(d=>d.pocFounded);
+    case 'pre-seed': return allDeals.filter(d=>d.stage.toLowerCase().includes('pre'));
+    case 'seed':     return allDeals.filter(d=>!d.stage.toLowerCase().includes('pre'));
+    case 'inbox':    return allDeals.filter(d=>d.source==='inbox');
+    default:         return allDeals;
+  }
+}
+function renderDeals() {
+  const deals = getFiltered();
+  const grid = document.getElementById('dealsGrid');
+  document.getElementById('dealCount').textContent = `${deals.length} deal${deals.length!==1?'s':''}`;
+  if (!deals.length) { grid.innerHTML=`<div class="empty-state"><div class="big">🔍</div>No deals match this filter.</div>`; return; }
+  grid.innerHTML = deals.map(d => {
+    const diverse = d.womenFounded||d.pocFounded;
+    const sc = d.stage.toLowerCase().includes('pre') ? 'tag-pre-seed' : 'tag-seed';
+    let dtag = '';
+    if (d.womenFounded&&d.pocFounded) dtag=`<span class="tag tag-both">Women + POC</span>`;
+    else if (d.womenFounded)          dtag=`<span class="tag tag-women">Women Founder</span>`;
+    else if (d.pocFounded)            dtag=`<span class="tag tag-poc">POC Founder</span>`;
+    const inbox = d.source==='inbox' ? `<span class="tag tag-inbox">📬 Inbox</span>` : '';
+    const inv   = d.investors ? `<span class="investors">${d.investors}</span>` : '';
+    const note  = d.founderNote ? `<div class="deal-note">${d.founderNote}</div>` : '';
+    return `<div class="deal-card ${diverse?'diverse':''}">
+      <div class="deal-top"><div class="deal-company">${d.company}</div><div class="deal-amount">${d.amount||'Undisclosed'}</div></div>
+      <div class="deal-mid"><span class="tag ${sc}">${d.stage}</span><span class="dot">·</span><span class="deal-sector">${d.sector}</span><span class="dot">·</span><span class="deal-location">${d.location}</span></div>
+      ${d.description?`<div class="deal-desc">${d.description}</div>`:''}
+      ${note}
+      <div class="deal-bottom">${inbox}${dtag}${inv}</div>
+    </div>`;
+  }).join('');
+}
+function updateStats() {
+  document.getElementById('statTotal').textContent   = allDeals.length;
+  document.getElementById('statDiverse').textContent = allDeals.filter(d=>d.womenFounded||d.pocFounded).length;
+  document.getElementById('statPreSeed').textContent = allDeals.filter(d=>d.stage.toLowerCase().includes('pre')).length;
+  document.getElementById('statSeed').textContent    = allDeals.filter(d=>!d.stage.toLowerCase().includes('pre')).length;
+  document.getElementById('summaryRow').style.display  = 'grid';
+  document.getElementById('dealsHeader').style.display = 'flex';
+  document.getElementById('sourceNote').style.display  = 'block';
+  document.getElementById('genTime').textContent = new Date().toLocaleString();
+}
+function setStatus(msg, loading=true) {
+  document.getElementById('statusBar').classList.add('visible');
+  document.getElementById('statusText').textContent = msg;
+  document.getElementById('spinner').style.display = loading?'block':'none';
+}
+function hideStatus() { document.getElementById('statusBar').classList.remove('visible'); }
+
+// ── Main ──
+async function runReport() {
+  const btn = document.getElementById('runBtn');
+  btn.disabled = true; btn.textContent = '⏳ Generating…';
+  allDeals = [];
+
+  const wr = weekRange();
+
+  const inboxCtx = INBOX_DEALS.map(d =>
+    `• ${d.company} | ${d.amount} | ${d.stage} | ${d.sector} | ${d.location}${d.description?' — '+d.description:''}${d.investors?' | '+d.investors:''}${d.womenFounded?' | Women founder confirmed':''}${d.pocFounded?' | POC founder confirmed':''}${d.founderNote?' | '+d.founderNote:''}`
+  ).join('\n');
+
+  const sys = `You are a VC research assistant. Find US-based pre-seed and seed fundraising rounds announced ${wr}. Return a raw JSON array only — no markdown, no explanation, just the array.
+
+These deals were already found in the user's inbox newsletters this week. Include them (source:"inbox") and add more from web search (source:"web"):
+${inboxCtx}
+
+Each object must have: company, amount ("$XM" or "Undisclosed"), stage ("Pre-Seed" or "Seed" only), sector (2-4 words), location ("City, ST" — US only), description (1-2 sentences), investors (string or null), womenFounded (true/false/null), pocFounded (true/false/null), source ("inbox"/"web").
+
+Only mark diversity true when explicitly confirmed in public sources. No guessing from names. US only. Pre-seed/Seed only. Target 10-20 total deals.`;
+
+  try {
+    setStatus('Searching Crunchbase, TechCrunch, Axios, PRNewswire…', true);
+
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:8000,
+        system: sys,
+        messages:[{role:'user',content:`Find US pre-seed and seed fundraises announced ${wr}. Use web search. Include the inbox deals from your instructions. Return only the JSON array.`}],
+        tools:[{type:'web_search_20250305',name:'web_search'}]
+      })
+    });
+
+    if (!res.ok) throw new Error(`API ${res.status}: ${(await res.text()).slice(0,200)}`);
+    const data = await res.json();
+
+    setStatus('Parsing…', true);
+
+    let raw = (data.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');
+    raw = raw.replace(/```json/g,'').replace(/```/g,'').trim();
+
+    const m = raw.match(/\[[\s\S]*\]/);
+    if (!m) throw new Error('No JSON array in response');
+
+    const parsed = JSON.parse(m[0]);
+    const inboxNames = new Set(INBOX_DEALS.map(d=>d.company.toLowerCase()));
+    const webOnly = parsed.filter(d=>!inboxNames.has((d.company||'').toLowerCase()));
+
+    allDeals = [
+      ...INBOX_DEALS,
+      ...webOnly.map(d=>({
+        company:     d.company     || 'Unknown',
+        amount:      d.amount      || 'Undisclosed',
+        stage:       d.stage       || 'Seed',
+        sector:      d.sector      || 'Technology',
+        location:    d.location    || 'United States',
+        description: d.description || '',
+        investors:   d.investors   || null,
+        womenFounded:d.womenFounded??null,
+        pocFounded:  d.pocFounded  ??null,
+        source:      d.source      || 'web',
+        founderNote: d.founderNote || null
+      }))
+    ];
+
+    hideStatus();
+  } catch(err) {
+    console.error(err);
+    allDeals = INBOX_DEALS;
+    hideStatus();
+    setStatus(`Web search unavailable — showing inbox deals only. (${err.message})`, false);
+  }
+
+  updateStats();
+  renderDeals();
+  btn.disabled = false; btn.textContent = '↻ Refresh Report';
+}
+</script>
+
+
+</body></html>
